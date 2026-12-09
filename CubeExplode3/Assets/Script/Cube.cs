@@ -1,18 +1,51 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Cube : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField]
+    private int _divider = 2;
+    [SerializeField]
+    private GameObject _cube;
+    [SerializeField]
+    private float _chance = 0.5f;
+    [SerializeField]
+    private int _minChance = 0;
+    [SerializeField]
+    private int _maxChance = 100;
+    [SerializeField]
+    private int _maxNumber = 7;
+    [SerializeField]
+    private int _minNumber = 2;
+
+    private void Start()
     {
-        
+        _cube = gameObject;
+        _cube.transform.localScale = _cube.transform.localScale/_divider;
+        _chance = _chance * _divider;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GetPressed()
     {
-        
+        if (GetShance())
+        {
+            for (int i = 0; i <= Random.Range(_minNumber, _maxNumber); i++)
+            {
+                Instantiate(_cube, transform.position, Quaternion.identity);
+            }
+        }
+
+        Destroy(gameObject);
+    }
+
+    private bool GetShance()
+    {
+        float chance =  _maxChance / _chance;
+
+        if (Random.Range(_minChance, _maxChance) < chance)
+        {
+            return true;
+        }
+
+        return false;
     }
 }
